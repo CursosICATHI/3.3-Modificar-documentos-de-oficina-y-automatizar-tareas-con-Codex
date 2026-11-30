@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instrucciones para modificar documentos y automatizar tareas de oficina con Codex</title>
+<style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; background: #f0f2f5; color: #333; }
+    .slide { width: 100%; max-width: 1024px; margin: 20px auto; background: #fff; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); overflow: hidden; min-height: 500px; display: flex; flex-direction: column; }
+    .slide-header { background: #3d5a96; padding: 18px 30px; display: flex; align-items: center; justify-content: space-between; }
+    .slide-header h2 { color: #fff; font-size: 20px; font-weight: 700; }
+    .slide-header .num { color: rgba(255,255,255,0.6); font-size: 14px; }
+    .slide-body { padding: 30px; flex: 1; }
+    .slide-footer { background: #2e4575; padding: 10px 30px; display: flex; justify-content: space-between; color: rgba(255,255,255,0.7); font-size: 12px; }
+    .portada { min-height: 90vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+    .portada-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #3d5a96 0%, #e8755c 50%, #d05a7e 100%); z-index: 0; }
+    .portada .franja1 { position: absolute; bottom: 0; left: 0; right: 0; height: 12px; background: #e8755c; z-index: 1; }
+    .portada .franja2 { position: absolute; top: 0; right: 0; width: 25%; height: 8%; background: #d05a7e; z-index: 1; }
+    .portada .franja3 { position: absolute; bottom: 0; left: 0; width: 10%; height: 18%; background: #d05a7e; z-index: 1; }
+    .portada .franja4 { position: absolute; bottom: 0; right: 0; width: 15%; height: 12%; background: #e8755c; z-index: 1; }
+    .portada-content { position: relative; z-index: 2; padding: 40px; }
+    .portada .campus { color: rgba(255,255,255,0.7); font-size: 13px; letter-spacing: 4px; font-weight: 700; margin-bottom: 40px; }
+    .portada h1 { color: #fff; font-size: 48px; font-weight: 900; line-height: 1.2; margin-bottom: 8px; text-shadow: 3px 3px 12px rgba(0,0,0,0.2); }
+    .portada h1 span { display: block; font-size: 32px; font-weight: 600; }
+    .portada .tema-label { color: rgba(255,255,255,0.85); font-size: 18px; margin-top: 50px; }
+    .portada .tema { color: #fff; font-size: 28px; font-weight: 700; margin-top: 8px; }
+    .portada .instituto { color: rgba(255,255,255,0.75); font-size: 15px; margin-top: 50px; }
+    .portada .fecha { color: rgba(255,255,255,0.55); font-size: 13px; margin-top: 10px; }
+    h3 { color: #3d5a96; font-size: 22px; margin-bottom: 20px; }
+    h4 { color: #3d5a96; font-size: 18px; margin-bottom: 12px; }
+    .block { background: #fdf4f0; border-left: 5px solid #e8755c; padding: 18px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+    .block-title { font-weight: 700; color: #e8755c; margin-bottom: 6px; }
+    .block-blue { background: #eff2f8; border-left: 5px solid #3d5a96; }
+    .block-blue .block-title { color: #3d5a96; }
+    .block-pink { background: #fdf0f4; border-left: 5px solid #d05a7e; }
+    .block-pink .block-title { color: #d05a7e; }
+    .block-vino { background: #fdf0f2; border-left: 5px solid #691b31; }
+    .block-vino .block-title { color: #691b31; }
+    ul, ol { padding-left: 22px; line-height: 2; }
+    li { margin-bottom: 4px; }
+    .columns { display: flex; gap: 30px; }
+    .columns > div { flex: 1; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #ddd; padding: 10px 14px; text-align: left; }
+    th { background: #3d5a96; color: #fff; }
+    tr:nth-child(even) { background: #f8f9fc; }
+    .tag { display: inline-block; background: #3d5a96; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-right: 6px; }
+    .center { text-align: center; }
+    .final { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; text-align: center; }
+    .final h2 { color: #3d5a96; font-size: 32px; margin-bottom: 20px; }
+    .final p { color: #666; font-size: 18px; }
+    .nav-bar { max-width: 1024px; margin: 10px auto; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .nav-bar button { background: #3d5a96; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; transition: all 0.2s; }
+    .nav-bar button:hover { background: #e8755c; transform: translateY(-2px); }
+    .nav-bar button.activo { background: #d05a7e; }
+    .nav-controls { max-width: 1024px; margin: 10px auto; display: flex; gap: 10px; justify-content: center; }
+    .nav-controls button { background: #3d5a96; color: #fff; border: none; padding: 10px 28px; border-radius: 25px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; transition: all 0.2s; }
+    .nav-controls button:hover { background: #e8755c; transform: scale(1.05); }
+    .counter { max-width: 1024px; margin: 5px auto; text-align: center; font-size: 13px; color: #888; }
+    @media (max-width: 768px) {
+        .portada h1 { font-size: 32px; }
+        .portada h1 span { font-size: 24px; }
+        .portada .tema { font-size: 20px; }
+        .columns { flex-direction: column; }
+        .slide-body { padding: 20px; }
+        .slide-header h2 { font-size: 16px; }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="nav-controls">
+    <button onclick="ant()">&#9664; Anterior</button>
+    <button onclick="sig()">Siguiente &#9654;</button>
+</div>
+<div class="counter" id="counter"></div>
+
+<div id="slides-container"></div>
+
+<script>
+const PORTADA = {"etiqueta":"Tema 3.3 — Unidad 3","tema":"Modificar documentos de oficina<br>y automatizar tareas con Codex","instituto":"Instituto de Capacitación para el Trabajo del Estado de Hidalgo"};
+const slides = [
+  {
+    "tipo": "portada"
+  },
+  {
+    "titulo": "Índice",
+    "num": "2 / 35",
+    "body": "<div class=\"columns\"><div><strong style=\"color:#3d5a96;\">1. Preparar</strong><br>- Archivos y contexto<br>- Objetivo y límites<br>- Instrucción clara<br><br><strong style=\"color:#3d5a96;\">2. Modificar</strong><br>- Word y documentos<br>- Excel y hojas de cálculo<br>- Presentaciones PowerPoint</div><div><strong style=\"color:#3d5a96;\">3. Automatizar</strong><br>- Tareas habituales de oficina<br>- Reglas, excepciones y pruebas<br>- Archivos de salida<br><br><strong style=\"color:#3d5a96;\">4. Revisar</strong><br>- Diferencias y resultados<br>- Formato y datos<br>- Actividad y resumen</div></div>"
+  },
+  {
+    "titulo": "Objetivo de aprendizaje",
+    "num": "3 / 35",
+    "body": "<p>Al terminar podrás pedir a Codex que modifique documentos y hojas de cálculo con instrucciones claras, archivos de referencia y criterios para revisar el resultado.</p><div class=\"block block-blue\"><div class=\"block-title\">Lo que sabrás hacer</div><p>Preparar los archivos de trabajo, describir cambios en Word y Excel, conservar elementos importantes y validar una copia antes de compartirla.</p></div>"
+  },
+  {
+    "titulo": "Del deseo al encargo",
+    "num": "4 / 35",
+    "body": "<p>Una instrucción vaga deja decisiones importantes en manos de Codex. Un encargo claro nombra el archivo, el cambio que necesitas y cómo comprobarlo.</p><div class=\"columns\"><div class=\"block\"><div class=\"block-title\">Deseo</div><p>«Mejora este reporte».</p><p>No indica qué cambiar ni qué conservar.</p></div><div class=\"block block-blue\"><div class=\"block-title\">Encargo</div><p>«En el documento, simplifica el resumen ejecutivo a una página. Conserva cifras, títulos y tono. Guarda el resultado como una copia y señala los cambios».</p></div></div>"
+  },
+  {
+    "titulo": "Los cuatro elementos",
+    "num": "5 / 35",
+    "body": "<table><tr><th>Elemento</th><th>Pregunta</th><th>Ejemplo</th></tr><tr><td>Objetivo</td><td>¿Qué debe quedar listo?</td><td>Un informe de ventas más claro</td></tr><tr><td>Contexto</td><td>¿Qué archivos y datos usar?</td><td>Informe.docx y ventas.xlsx</td></tr><tr><td>Salida</td><td>¿Qué formato y nombre?</td><td>Informe_revisado.docx</td></tr><tr><td>Límites</td><td>¿Qué debe conservarse?</td><td>Cifras, fórmulas y plantilla</td></tr></table>"
+  },
+  {
+    "titulo": "Aclara qué hacer si falta información",
+    "num": "6 / 35",
+    "body": "<p>Indica cómo resolver dudas para evitar datos inventados o cambios no autorizados.</p><div class=\"block block-pink\"><div class=\"block-title\">Ejemplo</div><p>«Si una cifra no aparece en los archivos, déjala marcada como pendiente y pregúntame. No la estimes ni la completes con una fuente externa».</p></div><p>También puedes pedir que Codex enumere sus supuestos antes de editar.</p>"
+  },
+  {
+    "titulo": "Ejemplo completo",
+    "num": "7 / 35",
+    "body": "<div class=\"block block-blue\"><div class=\"block-title\">Encargo para Word y Excel</div><p>«Revisa Resumen_trimestral.docx con los datos de Ventas_Q3.xlsx. Actualiza las cifras y el texto de resultados, conserva la portada, los encabezados y el estilo. No cambies las fórmulas ni agregues datos que no estén en el libro. Guarda una copia como Resumen_Q3_revisado.docx y dime qué secciones modificaste y qué datos quedaron pendientes».</p></div>"
+  },
+  {
+    "titulo": "Prepara los archivos",
+    "num": "8 / 35",
+    "body": "<p>Antes de pedir cambios, reúne el documento y sus fuentes en una carpeta de trabajo que puedas abrir desde Codex.</p><ul><li>Usa nombres que expliquen el contenido y la fecha.</li><li>Separa las fuentes del archivo que recibirá los cambios.</li><li>Conserva una copia original.</li><li>Incluye solo los datos necesarios y evita información personal innecesaria.</li></ul><div class=\"block\"><div class=\"block-title\">Primero</div><p>Pide a Codex que identifique los archivos y resuma qué entiende que debe modificar.</p></div>"
+  },
+  {
+    "titulo": "Modificar un documento de Word",
+    "num": "9 / 35",
+    "body": "<p>Describe los cambios con precisión y nombra el archivo de salida.</p><div class=\"block block-blue\"><div class=\"block-title\">Ejemplo</div><p>«En Manual_cliente.docx, corrige ortografía y puntuación. Mantén el significado, las tablas, los títulos y el formato. No agregues afirmaciones. Guarda una copia como Manual_cliente_corregido.docx e informa las secciones que cambiaste».</p></div><p>Para una reescritura, especifica lector, tono, extensión y contenido que no debe alterarse.</p>"
+  },
+  {
+    "titulo": "Actualizar una hoja de cálculo",
+    "num": "10 / 35",
+    "body": "<p>Indica hojas, columnas, fórmulas, formato y resultado esperado. Pide a Codex explicar cualquier cambio en las fórmulas.</p><div class=\"block block-blue\"><div class=\"block-title\">Ejemplo</div><p>«En Inventario.xlsx, agrega una columna de valor total = existencia × costo unitario en la hoja Productos. Conserva las fórmulas y el formato actuales. No reemplaces celdas vacías con ceros. Guarda una copia y reporta las filas que no pudo calcular».</p></div><p>Si tienes habilitado el complemento ChatGPT para Excel, abre el libro y pide trabajar con <strong>@Microsoft Excel</strong> para editarlo directamente. Si no, trabaja sobre una copia accesible desde tu espacio de Codex. La disponibilidad depende de tu cuenta y configuración.</p>"
+  },
+  {
+    "titulo": "Editar una presentación de PowerPoint",
+    "num": "11 / 35",
+    "body": "<p>Para una presentación .pptx, indica el público, el objetivo y las diapositivas que deben cambiar.</p><div class=\"block block-blue\"><div class=\"block-title\">Ejemplo</div><p>«Usa Informe_ventas.docx y Ventas.xlsx para agregar dos diapositivas de resultados al final de Presentacion_Q4.pptx. Conserva la plantilla, los colores y las diapositivas existentes. No inventes cifras. Guarda una copia editable y resume los cambios».</p></div><p>Abre una copia en la carpeta permitida de Codex y confirma que las herramientas disponibles puedan modificar .pptx. Si tienes ChatGPT para PowerPoint o Slides, la edición directa ocurre en esa superficie. La disponibilidad varía según cuenta y configuración. Revisa la presentación final en PowerPoint.</p>"
+  },
+  {
+    "titulo": "Ejemplo de mejora",
+    "num": "12 / 35",
+    "body": "<div class=\"block block-blue\"><div class=\"block-title\">Encargo para un informe</div><p>«En Informe_mensual.docx, reduce la introducción a dos párrafos y agrega un resumen de los tres hallazgos ya descritos. Conserva todas las cifras, fuentes, tablas y conclusiones. No añadas datos nuevos. Guarda Informe_mensual_v2.docx y enumera los cambios».</p></div><p>El archivo, el cambio, los límites y la salida quedan definidos.</p>"
+  },
+  {
+    "titulo": "Trabajar con Google Docs y formatos antiguos",
+    "num": "13 / 35",
+    "body": "<p>La forma de trabajar depende de la superficie y las conexiones disponibles en Codex.</p><ul><li>Para un Google Doc, proporciona el enlace con acceso o una copia compatible y especifica si se debe editar el original o crear otro.</li><li>Los archivos de Word modernos suelen usar .docx.</li><li>Si tienes un .doc antiguo y la herramienta no puede editarlo, pide convertir una copia a .docx y revisa que el diseño se conserve.</li><li>No compartas enlaces con permisos más amplios de los necesarios.</li></ul>"
+  },
+  {
+    "titulo": "Qué puedes pedir en cada archivo",
+    "num": "14 / 35",
+    "body": "<table><tr><th>Archivo</th><th>Qué puedes pedir</th><th>Qué revisar</th></tr><tr><td>.docx</td><td>Redactar, resumir, corregir y dar formato</td><td>Tablas, imágenes, encabezados y saltos</td></tr><tr><td>.xlsx</td><td>Organizar datos, actualizar fórmulas y gráficos</td><td>Referencias, resultados y hojas afectadas</td></tr><tr><td>.pptx</td><td>Reordenar ideas y revisar diapositivas</td><td>Orden, cifras, tema y diseño</td></tr><tr><td>.pdf</td><td>Leer, revisar o exportar una copia</td><td>Páginas, enlaces y legibilidad</td></tr><tr><td>.doc u otro formato</td><td>Convertir una copia si se requiere</td><td>Que texto y diseño se conserven</td></tr></table><p>La edición directa depende de las herramientas, permisos y formatos disponibles en tu cuenta.</p>"
+  },
+  {
+    "titulo": "Tareas habituales de oficina",
+    "num": "15 / 35",
+    "body": "<table><tr><th>Tarea</th><th>Archivos de entrada</th><th>Resultado</th></tr><tr><td>Preparar una minuta</td><td>Notas o transcripción</td><td>.docx con acuerdos y responsables</td></tr><tr><td>Consolidar reportes</td><td>Varios .xlsx</td><td>Libro unificado con fuente identificada</td></tr><tr><td>Actualizar una carta</td><td>Plantilla y datos aprobados</td><td>Copia .docx lista para revisar</td></tr><tr><td>Crear una presentación</td><td>Informe y hoja de datos</td><td>.pptx con cifras verificables</td></tr><tr><td>Ordenar archivos</td><td>Carpeta de copias</td><td>Nombres consistentes e informe de cambios</td></tr></table>"
+  },
+  {
+    "titulo": "Diseña una automatización segura",
+    "num": "16 / 35",
+    "body": "<ol><li>Define la carpeta de entrada y crea una copia de respaldo.</li><li>Especifica reglas, nombres y formato de salida.</li><li>Indica qué hacer con archivos incompletos o repetidos.</li><li>Prueba el flujo con pocos archivos.</li><li>Revisa un registro de procesados, pendientes y errores.</li><li>Amplía el lote solo después de validar la prueba.</li></ol><div class=\"block block-pink\"><div class=\"block-title\">Control</div><p>No pidas que una automatización sobrescriba los originales ni que invente datos faltantes.</p></div>"
+  },
+  {
+    "titulo": "Ejemplo: reporte semanal",
+    "num": "17 / 35",
+    "body": "<div class=\"block block-blue\"><div class=\"block-title\">Encargo</div><p>«Cada semana, toma los archivos de ventas .xlsx de la carpeta Entrada, consolida fecha, producto, cantidad e importe en una copia de Reporte_semanal.xlsx y genera un resumen en Reporte_semanal.docx. Conserva las fórmulas del libro, no dupliques registros y deja los datos incompletos en una hoja Pendientes. No reemplaces los archivos fuente. Antes de procesar todo, prueba con dos libros y muestra el resultado».</p></div><p>Una automatización recurrente necesita instrucciones, acceso y supervisión; una solicitud aislada no queda programada por sí sola.</p>"
+  },
+  {
+    "titulo": "Trabaja por etapas",
+    "num": "18 / 35",
+    "body": "<p>En un documento extenso, divide la tarea en pasos que puedas revisar.</p><ol><li>Pide un diagnóstico de estructura y problemas.</li><li>Confirma el alcance y las fuentes.</li><li>Solicita una sección o cambio a la vez.</li><li>Revisa y corrige el rumbo antes de continuar.</li><li>Valida el archivo completo al final.</li></ol>"
+  },
+  {
+    "titulo": "Pide un formato de salida claro",
+    "num": "19 / 35",
+    "body": "<p>Especifica el nombre y tipo del archivo final, y si debe conservar la plantilla o incluir un resumen de cambios.</p><div class=\"block\"><div class=\"block-title\">Ejemplo</div><p>«Entrega un .docx editable con los mismos encabezados y tablas. Crea un archivo nuevo, no sobrescribas el original. Al final, incluye una lista de cambios y preguntas pendientes».</p></div><p>Para una hoja de cálculo, indica si necesitas fórmulas editables, filtros, gráficos o una hoja de instrucciones.</p>"
+  },
+  {
+    "titulo": "Usa instrucciones paso a paso",
+    "num": "20 / 35",
+    "body": "<div class=\"columns\"><div><h4>Define</h4><ul><li>Resultado final</li><li>Archivos fuente</li><li>Reglas y excepciones</li><li>Formato de entrega</li></ul></div><div><h4>Revisa</h4><ul><li>Plan de trabajo si la tarea es amplia</li><li>Una sección o hoja por etapa</li><li>Avances antes de cambios grandes</li><li>Resultado al final de cada etapa</li></ul></div></div>"
+  },
+  {
+    "titulo": "Aclara el alcance mientras trabaja",
+    "num": "21 / 35",
+    "body": "<p>Si notas que Codex entendió mal, corrige la instrucción en ese momento. Para una idea adicional que no debe mezclarse con la tarea actual, espera a terminar o envíala como una solicitud separada.</p><div class=\"block block-blue\"><div class=\"block-title\">Corrección útil</div><p>«Detén la edición de las demás hojas. Cambia únicamente la hoja Resumen y conserva las fórmulas que ya existen».</p></div>"
+  },
+  {
+    "titulo": "Usa una guía de trabajo reutilizable",
+    "num": "22 / 35",
+    "body": "<p>Si repites una tarea, guarda una instrucción modelo o una plantilla con las reglas que siempre aplican.</p><ul><li>Qué archivos se reciben.</li><li>Qué se puede y qué no se puede cambiar.</li><li>Cómo debe verse la salida.</li><li>Qué revisión debe realizarse antes de entregar.</li></ul><p>Actualiza la guía cuando cambien tus formatos o criterios. Verifica cada archivo nuevo como un caso independiente.</p>"
+  },
+  {
+    "titulo": "No supongas que una tarea quedó programada",
+    "num": "23 / 35",
+    "body": "<p>Las tareas de edición de documentos normalmente requieren que inicies y revises el trabajo. No asumas que Codex vigilará una carpeta o actualizará un archivo de manera automática si no configuraste explícitamente una función programada.</p><div class=\"block block-pink\"><div class=\"block-title\">Antes de automatizar</div><p>Confirma qué archivos se procesan, dónde se guardan las copias y quién revisa los cambios.</p></div>"
+  },
+  {
+    "titulo": "Errores comunes",
+    "num": "24 / 35",
+    "body": "<table><tr><th>Error</th><th>Riesgo</th><th>Mejor instrucción</th></tr><tr><td>«Arregla el archivo»</td><td>Alcance ambiguo</td><td>Nombrar hoja, sección y cambio</td></tr><tr><td>No indicar el original</td><td>Sobrescritura</td><td>Pedir una copia con nombre nuevo</td></tr><tr><td>«Mejora las fórmulas»</td><td>Cálculos alterados</td><td>Definir el cálculo y validar ejemplos</td></tr><tr><td>Aceptar sin abrir el archivo</td><td>Errores de formato</td><td>Revisar contenido y apariencia</td></tr></table>"
+  },
+  {
+    "titulo": "Buenas prácticas",
+    "num": "25 / 35",
+    "body": "<ul><li>Usa archivos de referencia concretos.</li><li>Incluye ejemplos de cómo debe quedar el texto o cálculo.</li><li>Indica qué no se debe tocar.</li><li>Pide que los datos inciertos se marquen, no se inventen.</li><li>Solicita una copia de salida y una lista de cambios.</li><li>Comprueba fórmulas, datos, tablas y formato en la aplicación correspondiente.</li></ul>"
+  },
+  {
+    "titulo": "Reutiliza una instrucción que funcionó",
+    "num": "26 / 35",
+    "body": "<p>Guarda la instrucción junto con el tipo de archivo al que aplica. Para repetirla, actualiza nombres, fuentes, periodo y criterios.</p><div class=\"block block-blue\"><div class=\"block-title\">Plantilla</div><p>«En [archivo y hoja o sección], cambia [resultado esperado] con base en [fuente]. Conserva [elementos]. Si falta [dato], [acción]. Entrega [formato y nombre] y resume los cambios».</p></div>"
+  },
+  {
+    "titulo": "Revisa avances",
+    "num": "27 / 35",
+    "body": "<p>Solicita una revisión inicial antes de una edición amplia. Puedes pedir que Codex indique:</p><ul><li>Qué archivo entendió que debe cambiar.</li><li>Qué información encontró y qué falta.</li><li>Qué secciones, hojas o fórmulas tocaría.</li><li>Cómo comprobaría el resultado.</li></ul><p>Así puedes corregir el encargo antes de que se aplique al archivo.</p>"
+  },
+  {
+    "titulo": "Ejemplo de principio a fin",
+    "num": "28 / 35",
+    "body": "<ol><li>Abres Ventas.xlsx y el reporte trimestral.</li><li>Pides actualizar el reporte solo con cifras del libro.</li><li>Solicitas una copia y una lista de secciones cambiadas.</li><li>Revisas las cifras contra la hoja fuente.</li><li>Abres el documento y verificas tablas, gráficos y formato.</li></ol><div class=\"block\"><div class=\"block-title\">Resultado</div><p>Un documento editable con cambios identificables y datos comprobados.</p></div>"
+  },
+  {
+    "titulo": "Actividad",
+    "num": "29 / 35",
+    "body": "<p><strong>Meta:</strong> modificar un documento o una hoja de cálculo y comprobar el resultado.</p><ol><li>Elige un archivo de práctica y conserva el original.</li><li>Escribe el encargo con objetivo, contexto, salida y límites.</li><li>Pide a Codex que aplique un cambio concreto.</li><li>Revisa el contenido y el formato del archivo nuevo.</li><li>Anota una corrección que hayas pedido.</li></ol><div class=\"block block-blue\"><div class=\"block-title\">Entregable</div><p>Archivo revisado, instrucción utilizada y breve registro de comprobación.</p></div>"
+  },
+  {
+    "titulo": "Rúbrica",
+    "num": "30 / 35",
+    "body": "<table><tr><th>Criterio</th><th>Peso</th><th>Qué se observa</th></tr><tr><td>Claridad del encargo</td><td>30%</td><td>Objetivo, archivos, salida y límites</td></tr><tr><td>Resultado</td><td>30%</td><td>El cambio responde a la solicitud</td></tr><tr><td>Conservación</td><td>20%</td><td>Datos y estructura importantes se mantienen</td></tr><tr><td>Revisión</td><td>20%</td><td>Contenido y formato comprobados</td></tr></table>"
+  },
+  {
+    "titulo": "Resumen",
+    "num": "31 / 35",
+    "body": "<ul><li>Identifica los archivos y el resultado esperado.</li><li>Indica qué contenido, fórmulas y formato deben conservarse.</li><li>Trabaja por etapas y pide una copia de salida.</li><li>Revisa los cambios en la aplicación del archivo.</li><li>La responsabilidad de aprobar el documento final sigue siendo tuya.</li></ul><div class=\"block block-blue\"><div class=\"block-title\">Idea clave</div><p>Una instrucción precisa protege el contenido que ya sirve.</p></div>"
+  },
+  {
+    "titulo": "Autoevaluación",
+    "num": "32 / 35",
+    "body": "<ol><li>¿Qué cuatro elementos debe incluir un encargo?</li><li>¿Cómo evitas que Codex sobrescriba el original?</li><li>¿Qué revisarías en una hoja con fórmulas?</li><li>¿Qué harías si falta una cifra en las fuentes?</li><li>¿Por qué conviene abrir el archivo de salida?</li></ol>"
+  },
+  {
+    "titulo": "Glosario",
+    "num": "33 / 35",
+    "body": "<table><tr><th>Término</th><th>Significado</th></tr><tr><td>Encargo</td><td>Instrucción con un resultado verificable</td></tr><tr><td>Archivo fuente</td><td>Documento o datos de referencia</td></tr><tr><td>Copia de salida</td><td>Archivo nuevo con los cambios solicitados</td></tr><tr><td>Fórmula</td><td>Expresión que calcula un valor en una hoja</td></tr><tr><td>Revisión</td><td>Comprobación del contenido y el formato</td></tr></table>"
+  },
+  {
+    "titulo": "Recursos y consejos",
+    "num": "34 / 35",
+    "body": "<p>Las funciones disponibles cambian según cuenta, permisos y superficie. Consulta las guías oficiales antes de iniciar una tarea con herramientas de presentación o archivos de oficina.</p><ul><li><a href=\"https://help.openai.com/en/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt-work\" target=\"_blank\" rel=\"noopener noreferrer\">Crear y editar documentos, hojas de cálculo y presentaciones</a></li><li><a href=\"https://help.openai.com/en/articles/20001242-chatgpt-for-powerpoint\" target=\"_blank\" rel=\"noopener noreferrer\">ChatGPT para PowerPoint</a></li><li><a href=\"https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets\" target=\"_blank\" rel=\"noopener noreferrer\">ChatGPT para Excel y Google Sheets</a></li></ul><p>Practica con copias y revisa el archivo en la aplicación donde se utilizará.</p>"
+  },
+  {
+    "titulo": "Gracias por su atención",
+    "num": "35 / 35",
+    "body": "<div class=\"final\"><h2>¿Dudas o comentarios?</h2><p>Participa en el foro del tema</p><p>ICATHI 4.0 — Agentes de AI para la automatización del trabajo</p></div>"
+  }
+];
+
+let actual = 0;
+
+function renderSlide(i) {
+    const s = slides[i];
+    const c = document.getElementById('slides-container');
+    if (s.tipo === 'portada') {
+        c.innerHTML = '<div class="slide portada">' +
+            '<div class="portada-bg"></div>' +
+            '<div class="franja1"></div><div class="franja2"></div><div class="franja3"></div><div class="franja4"></div>' +
+            '<div class="portada-content">' +
+            '<div class="campus">CAMPUS VIRTUAL</div>' +
+            '<h1>Agentes de AI<span>para la automatización del trabajo</span></h1>' +
+            '<div class="tema-label">' + PORTADA.etiqueta + '</div>' +
+            '<div class="tema">' + PORTADA.tema + '</div>' +
+            '<div class="instituto">' + PORTADA.instituto + '</div>' +
+            '<div class="fecha">2026</div>' +
+            '</div></div>';
+    } else {
+        c.innerHTML = '<div class="slide">' +
+            '<div class="slide-header"><h2>' + s.titulo + '</h2><span class="num">' + s.num + '</span></div>' +
+            '<div class="slide-body">' + s.body + '</div>' +
+            '<div class="slide-footer"><span>ICATHI 4.0</span><span>' + s.num + '</span></div>' +
+            '</div>';
+    }
+    document.getElementById('counter').textContent = 'Diapositiva ' + (i + 1) + ' de ' + slides.length;
+    document.querySelectorAll('.nav-bar button').forEach((b, idx) => {
+        b.classList.toggle('activo', idx === i);
+    });
+}
+
+function sig() {
+    if (actual < slides.length - 1) { actual++; renderSlide(actual); }
+}
+function ant() {
+    if (actual > 0) { actual--; renderSlide(actual); }
+}
+
+// Nav bar
+document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.createElement('div');
+    nav.className = 'nav-bar';
+    slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.textContent = i + 1;
+        b.onclick = () => { actual = i; renderSlide(i); };
+        nav.appendChild(b);
+    });
+    document.body.insertBefore(nav, document.querySelector('.nav-controls'));
+    renderSlide(0);
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
